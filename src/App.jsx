@@ -1,46 +1,45 @@
-import Background from './components/layout/Background.jsx';
-import Navbar from './components/layout/Navbar.jsx';
-import Footer from './components/layout/Footer.jsx';
+import { useEffect } from 'react';
+import Loader from './components/Loader.jsx';
+import Nav from './components/Nav.jsx';
+import Hero from './components/Hero.jsx';
+import Manifesto from './components/Manifesto.jsx';
+import Services from './components/Services.jsx';
+import Products from './components/Products.jsx';
+import Cloud from './components/Cloud.jsx';
+import Process from './components/Process.jsx';
+import Cliffs from './components/Cliffs.jsx';
+import Contact from './components/Contact.jsx';
+import Footer from './components/Footer.jsx';
 
-import Hero from './components/sections/Hero.jsx';
-import WhyUs from './components/sections/WhyUs.jsx';
-import Philosophy from './components/sections/Philosophy.jsx';
-import Process from './components/sections/Process.jsx';
-import Services from './components/sections/Services.jsx';
-import Industries from './components/sections/Industries.jsx';
-import TechStack from './components/sections/TechStack.jsx';
-import Stats from './components/sections/Stats.jsx';
-import Pricing from './components/sections/Pricing.jsx';
-import Portfolio from './components/sections/Portfolio.jsx';
-import Showcase from './components/sections/Showcase.jsx';
-import Testimonials from './components/sections/Testimonials.jsx';
-import Faq from './components/sections/Faq.jsx';
-import Contact from './components/sections/Contact.jsx';
-
-/**
- * App is a thin composition root: it declares page order and nothing else.
- * Each section is self-sufficient (owns its data + behaviour), so reordering
- * or removing a section here never ripples into the others.
- */
 export default function App() {
+  // one observer drives every [data-reveal] entrance animation
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }
+    );
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <>
-      <Background />
-      <Navbar />
+      <Loader />
+      <Nav />
       <main>
         <Hero />
-        <WhyUs />
-        <Philosophy />
-        <Process />
+        <Manifesto />
         <Services />
-        <Industries />
-        <TechStack />
-        <Stats />
-        <Pricing />
-        <Portfolio />
-        <Showcase />
-        <Testimonials />
-        <Faq />
+        <Products />
+        <Cloud />
+        <Process />
+        <Cliffs />
         <Contact />
       </main>
       <Footer />

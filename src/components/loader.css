@@ -1,0 +1,171 @@
+@property --hole {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+html.is-loading {
+  overflow: hidden;
+}
+/* hold the hero's entrance until the loader opens */
+html.is-loading .story__canvas,
+html.is-loading .story__copy,
+html.is-loading .story__progress,
+html.is-loading .nav {
+  animation-play-state: paused;
+}
+html.is-loading .chapter {
+  opacity: 0 !important;
+  filter: blur(10px) !important;
+}
+
+.loader {
+  --hole: 0px;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #000;
+  display: grid;
+  place-items: center;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1.5px));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1.5px));
+}
+.loader.is-out {
+  animation: hole 1.5s cubic-bezier(0.7, 0, 0.2, 1) forwards, loaderFade 1.5s ease-in forwards;
+  pointer-events: none;
+}
+@keyframes hole {
+  0% { --hole: 0px; }
+  25% { --hole: 88px; }
+  100% { --hole: 160vmax; }
+}
+@keyframes loaderFade {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.loader__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 70vmin;
+  height: 70vmin;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(170, 190, 240, 0.12), transparent 60%);
+  animation: lgPulse 2.4s ease-in-out infinite alternate;
+}
+@keyframes lgPulse {
+  from { opacity: 0.5; transform: translate(-50%, -50%) scale(0.9); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+/* the horizon line from the logo, stretching with progress */
+.loader__line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(900px, 90vw);
+  height: 1px;
+  transform: translate(-50%, -50%) scaleX(0);
+  background: linear-gradient(90deg, transparent, rgba(220, 230, 255, 0.6) 30%, #fff 50%, rgba(220, 230, 255, 0.6) 70%, transparent);
+  box-shadow: 0 0 12px rgba(220, 232, 255, 0.6);
+}
+
+.loader__ring {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+  animation: ringIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.loader.is-out .loader__ring {
+  animation: ringOut 1.2s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+@keyframes ringIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ringOut {
+  to { opacity: 0; transform: scale(2.6); filter: blur(4px); }
+}
+.loader__ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.loader__track {
+  fill: none;
+  stroke: rgba(238, 241, 246, 0.1);
+  stroke-width: 1;
+}
+.loader__arc {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(220, 232, 255, 0.9));
+}
+/* bright "photon" riding the head of the arc */
+.loader__head {
+  position: absolute;
+  inset: 0;
+}
+.loader__head i {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 80 / 200 * 220px);
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 3px #fff, 0 0 30px 10px rgba(200, 220, 255, 0.5);
+}
+.loader__mark {
+  width: 96px;
+  height: auto;
+  opacity: 0.95;
+  animation: markIn 1.4s 0.3s ease both;
+}
+@keyframes markIn {
+  from { opacity: 0; transform: scale(0.9); filter: blur(6px); }
+  to { opacity: 0.95; transform: none; filter: none; }
+}
+.loader__meta {
+  position: absolute;
+  left: 50%;
+  bottom: 12vh;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  text-transform: uppercase;
+}
+.loader__meta span {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: rgba(238, 241, 246, 0.45);
+}
+.loader__meta b {
+  font-weight: 300;
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.loader.is-out .loader__meta,
+.loader.is-out .loader__line {
+  transition: opacity 0.4s;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader.is-out {
+    animation: loaderFade 0.4s forwards;
+  }
+}
