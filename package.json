@@ -1,8 +1,8 @@
 {
-  "name": "axion",
+  "name": "event-horizon",
   "private": true,
   "version": "1.0.0",
-  "description": "AXION — premium AI-accelerated software engineering landing page.",
+  "description": "Event Horizon — rapid, secure software engineering.",
   "type": "module",
   "scripts": {
     "dev": "vite",
